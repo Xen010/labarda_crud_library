@@ -1,0 +1,18 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<div class="card mx-auto" style="max-width:800px;">
+  {% if object.cover_image %}
+    <img src="{{ object.cover_image.url }}" class="card-img-top" style="max-height:400px;object-fit:cover;">
+  {% endif %}
+  <div class="card-body">
+    <h3>{{ object.title }}</h3>
+    <h6 class="text-muted">{{ object.author }}</h6>
+    <p><strong>Published:</strong> {{ object.published_date }}</p>
+    <p><strong>ISBN:</strong> {{ object.isbn }}</p>
+    <p>{{ object.description }}</p>
+    <a href="{% url 'library:book_edit' object.pk %}" class="btn btn-warning">Edit</a>
+    <a href="{% url 'library:book_delete' object.pk %}" class="btn btn-danger">Delete</a>
+    <a href="{% url 'library:book_list' %}" class="btn btn-secondary">Back</a>
+  </div>
+</div>
+{% endblock %}

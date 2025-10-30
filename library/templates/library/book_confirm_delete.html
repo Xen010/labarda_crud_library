@@ -1,0 +1,10 @@
+{% extends 'library/base.html' %}
+{% block content %}
+<div class="card mx-auto text-center p-4" style="max-width:600px;">
+  <h4>Delete "{{ object }}"?</h4>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger mt-3">Yes, delete</button>
+    <a href="{% url 'library:book_detail' object.pk %}" class="btn btn-secondary mt-3 ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

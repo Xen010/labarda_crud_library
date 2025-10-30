@@ -1,0 +1,44 @@
+{% extends 'library/base.html' %}
+{% block title %}All Books{% endblock %}
+{% block content %}
+
+<h2 class="text-center mb-4 fw-bold">📘 ALL BOOKS</h2>
+
+<form method="get" class="d-flex gap-2 mb-4 justify-content-center">
+    <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}" class="form-control w-25">
+    <select name="sort" class="form-select w-25">
+        <option value="">Sort by...</option>
+        <option>{% if request.GET.sort == 'newest' %}selected{% endif %}>Newest First</option>
+        <option>{% if request.GET.sort == 'oldest' %}selected{% endif %}>Oldest First</option>
+    </select>
+    <button class="btn btn-primary">Apply</button>
+</form>
+
+
+{% if object_list %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for book in object_list %}
+    <div class="col">
+        <div class="card bg-secondary shadow book-card">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" class="card-img-top book-cover" alt="{{ book.title }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title fw-bold">{{ book.title }}</h5>
+                <p class="card-text">{{ book.author }}</p>
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'library:book_detail' book.pk %}" class="btn btn-sm btn-outline-light">View</a>
+                    <a href="{% url 'library:book_edit' book.pk %}" class="btn btn-sm btn-outline-warning">Edit</a>
+                    <a href="{% url 'library:book_delete' book.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center text-muted mt-5">No books available.</p>
+{% endif %}
+
+{% endblock %}
